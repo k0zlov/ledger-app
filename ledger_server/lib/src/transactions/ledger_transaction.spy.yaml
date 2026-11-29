@@ -1,0 +1,22 @@
+class: LedgerTransaction
+table: transactions
+fields:
+  authUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Restrict)
+  accountId: int, relation(parent=accounts, onDelete=Restrict)
+  destinationAccountId: int?, relation(parent=accounts, onDelete=Restrict)
+  categoryId: int?, relation(parent=categories, onDelete=Restrict)
+  type: TransactionType
+  amount: int
+  description: String?
+  date: DateTime
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  transactions_user_date_idx:
+    fields: authUserId, date
+  transactions_user_account_date_idx:
+    fields: authUserId, accountId, date
+  transactions_user_destination_account_date_idx:
+    fields: authUserId, destinationAccountId, date
+  transactions_user_category_date_idx:
+    fields: authUserId, categoryId, date

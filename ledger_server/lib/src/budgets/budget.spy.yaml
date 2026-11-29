@@ -1,0 +1,16 @@
+class: Budget
+table: budgets
+fields:
+  authUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Restrict)
+  categoryId: int, relation(parent=categories, onDelete=Restrict)
+  amount: int
+  month: int
+  year: int
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  budgets_user_category_year_month_uidx:
+    fields: authUserId, categoryId, year, month
+    unique: true
+  budgets_user_year_month_idx:
+    fields: authUserId, year, month

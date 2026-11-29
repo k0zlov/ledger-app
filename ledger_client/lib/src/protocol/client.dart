@@ -14,6 +14,8 @@ import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:ledger_client/src/protocol/greetings/greeting.dart'
     as _i26b0r9t;
+import 'package:ledger_client/src/protocol/settings/user_settings.dart'
+    as _i6qh69q6;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
@@ -347,6 +349,22 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// {@category Endpoint}
+class EndpointUserInitialization extends _isc.EndpointRef {
+  EndpointUserInitialization(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'userInitialization';
+
+  /// Creates the signed-in user's Ledger data on first use.
+  _ida.Future<_i6qh69q6.UserSettings> ensureInitialized() =>
+      caller.callServerEndpoint<_i6qh69q6.UserSettings>(
+        'userInitialization',
+        'ensureInitialized',
+        {},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -405,6 +423,7 @@ class Client extends _isc.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    userInitialization = EndpointUserInitialization(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
   }
@@ -412,6 +431,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointEmailIdp emailIdp;
 
   late final EndpointJwtRefresh jwtRefresh;
+
+  late final EndpointUserInitialization userInitialization;
 
   late final EndpointGreeting greeting;
 
@@ -421,6 +442,7 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'userInitialization': userInitialization,
     'greeting': greeting,
   };
 

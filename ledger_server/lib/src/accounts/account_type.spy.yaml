@@ -1,0 +1,7 @@
+enum: AccountType
+serialized: byName
+values:
+  - cash
+  - bank
+  - savings
+  - other

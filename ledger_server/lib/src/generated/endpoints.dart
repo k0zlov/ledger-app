@@ -17,6 +17,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../auth/user_initialization_endpoint.dart' as _i3y58m7z;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -42,6 +43,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'jwtRefresh',
+          null,
+        ),
+      'userInitialization': _i3y58m7z.UserInitializationEndpoint()
+        ..initialize(
+          server,
+          'userInitialization',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -342,6 +349,24 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['userInitialization'] = _is.EndpointConnector(
+      name: 'userInitialization',
+      endpoint: endpoints['userInitialization']!,
+      methodConnectors: {
+        'ensureInitialized': _is.MethodConnector(
+          name: 'ensureInitialized',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['userInitialization']
+                          as _i3y58m7z.UserInitializationEndpoint)
+                      .ensureInitialized(session),
         ),
       },
     );

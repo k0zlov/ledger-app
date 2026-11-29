@@ -1,0 +1,6 @@
+enum: DateFormatType
+serialized: byName
+values:
+  - dayMonthYear
+  - monthDayYear
+  - yearMonthDay

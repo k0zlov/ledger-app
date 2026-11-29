@@ -13,5 +13,7 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+userInitialization:
+  - ensureInitialized:
 greeting:
   - hello:

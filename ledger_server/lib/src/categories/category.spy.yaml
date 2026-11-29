@@ -1,0 +1,14 @@
+class: Category
+table: categories
+fields:
+  authUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Restrict)
+  name: String
+  type: CategoryType
+  icon: String
+  color: String
+  isArchived: bool, default=false
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  categories_user_type_idx:
+    fields: authUserId, type

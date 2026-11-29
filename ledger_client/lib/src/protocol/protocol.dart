@@ -16,8 +16,28 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'accounts/account.dart' as _iz2jf14v;
+import 'accounts/account_type.dart' as _iguutq5v;
+import 'budgets/budget.dart' as _idtyoogy;
+import 'categories/category.dart' as _iwxpkdmg;
+import 'categories/category_type.dart' as _igktowqs;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'settings/app_theme_mode.dart' as _iirkz1c7;
+import 'settings/date_format_type.dart' as _iuc90dnx;
+import 'settings/user_settings.dart' as _i99f9doz;
+import 'transactions/ledger_transaction.dart' as _im0kneb8;
+import 'transactions/transaction_type.dart' as _ijg0uxum;
+export 'accounts/account.dart';
+export 'accounts/account_type.dart';
+export 'budgets/budget.dart';
+export 'categories/category.dart';
+export 'categories/category_type.dart';
 export 'greetings/greeting.dart';
+export 'settings/app_theme_mode.dart';
+export 'settings/date_format_type.dart';
+export 'settings/user_settings.dart';
+export 'transactions/ledger_transaction.dart';
+export 'transactions/transaction_type.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -33,14 +53,46 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_iz2jf14v.Account>,
+          _isc.getType<_iguutq5v.AccountType>,
+          _isc.getType<_idtyoogy.Budget>,
+          _isc.getType<_iwxpkdmg.Category>,
+          _isc.getType<_igktowqs.CategoryType>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_iirkz1c7.AppThemeMode>,
+          _isc.getType<_iuc90dnx.DateFormatType>,
+          _isc.getType<_i99f9doz.UserSettings>,
+          _isc.getType<_im0kneb8.LedgerTransaction>,
+          _isc.getType<_ijg0uxum.TransactionType>,
+          _isc.getType<_iz2jf14v.Account?>,
+          _isc.getType<_iguutq5v.AccountType?>,
+          _isc.getType<_idtyoogy.Budget?>,
+          _isc.getType<_iwxpkdmg.Category?>,
+          _isc.getType<_igktowqs.CategoryType?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_iirkz1c7.AppThemeMode?>,
+          _isc.getType<_iuc90dnx.DateFormatType?>,
+          _isc.getType<_i99f9doz.UserSettings?>,
+          _isc.getType<_im0kneb8.LedgerTransaction?>,
+          _isc.getType<_ijg0uxum.TransactionType?>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Account',
+          'AccountType',
+          'Budget',
+          'Category',
+          'CategoryType',
+          'Greeting',
+          'AppThemeMode',
+          'DateFormatType',
+          'UserSettings',
+          'LedgerTransaction',
+          'TransactionType',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -67,11 +119,74 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _iz2jf14v.Account) {
+      return _iz2jf14v.Account.fromJson(data) as T;
+    }
+    if (t == _iguutq5v.AccountType) {
+      return _iguutq5v.AccountType.fromJson(data) as T;
+    }
+    if (t == _idtyoogy.Budget) {
+      return _idtyoogy.Budget.fromJson(data) as T;
+    }
+    if (t == _iwxpkdmg.Category) {
+      return _iwxpkdmg.Category.fromJson(data) as T;
+    }
+    if (t == _igktowqs.CategoryType) {
+      return _igktowqs.CategoryType.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _iirkz1c7.AppThemeMode) {
+      return _iirkz1c7.AppThemeMode.fromJson(data) as T;
+    }
+    if (t == _iuc90dnx.DateFormatType) {
+      return _iuc90dnx.DateFormatType.fromJson(data) as T;
+    }
+    if (t == _i99f9doz.UserSettings) {
+      return _i99f9doz.UserSettings.fromJson(data) as T;
+    }
+    if (t == _im0kneb8.LedgerTransaction) {
+      return _im0kneb8.LedgerTransaction.fromJson(data) as T;
+    }
+    if (t == _ijg0uxum.TransactionType) {
+      return _ijg0uxum.TransactionType.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_iz2jf14v.Account?>()) {
+      return (data != null ? _iz2jf14v.Account.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iguutq5v.AccountType?>()) {
+      return (data != null ? _iguutq5v.AccountType.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_idtyoogy.Budget?>()) {
+      return (data != null ? _idtyoogy.Budget.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iwxpkdmg.Category?>()) {
+      return (data != null ? _iwxpkdmg.Category.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_igktowqs.CategoryType?>()) {
+      return (data != null ? _igktowqs.CategoryType.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iirkz1c7.AppThemeMode?>()) {
+      return (data != null ? _iirkz1c7.AppThemeMode.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iuc90dnx.DateFormatType?>()) {
+      return (data != null ? _iuc90dnx.DateFormatType.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i99f9doz.UserSettings?>()) {
+      return (data != null ? _i99f9doz.UserSettings.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_im0kneb8.LedgerTransaction?>()) {
+      return (data != null ? _im0kneb8.LedgerTransaction.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ijg0uxum.TransactionType?>()) {
+      return (data != null ? _ijg0uxum.TransactionType.fromJson(data) : null)
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -88,7 +203,17 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _iz2jf14v.Account => 'Account',
+      _iguutq5v.AccountType => 'AccountType',
+      _idtyoogy.Budget => 'Budget',
+      _iwxpkdmg.Category => 'Category',
+      _igktowqs.CategoryType => 'CategoryType',
       _izw8z7ou.Greeting => 'Greeting',
+      _iirkz1c7.AppThemeMode => 'AppThemeMode',
+      _iuc90dnx.DateFormatType => 'DateFormatType',
+      _i99f9doz.UserSettings => 'UserSettings',
+      _im0kneb8.LedgerTransaction => 'LedgerTransaction',
+      _ijg0uxum.TransactionType => 'TransactionType',
       _ => null,
     };
   }
@@ -103,8 +228,28 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _iz2jf14v.Account():
+        return 'Account';
+      case _iguutq5v.AccountType():
+        return 'AccountType';
+      case _idtyoogy.Budget():
+        return 'Budget';
+      case _iwxpkdmg.Category():
+        return 'Category';
+      case _igktowqs.CategoryType():
+        return 'CategoryType';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _iirkz1c7.AppThemeMode():
+        return 'AppThemeMode';
+      case _iuc90dnx.DateFormatType():
+        return 'DateFormatType';
+      case _i99f9doz.UserSettings():
+        return 'UserSettings';
+      case _im0kneb8.LedgerTransaction():
+        return 'LedgerTransaction';
+      case _ijg0uxum.TransactionType():
+        return 'TransactionType';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -127,8 +272,38 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'Account') {
+      return deserialize<_iz2jf14v.Account>(data['data']);
+    }
+    if (dataClassName == 'AccountType') {
+      return deserialize<_iguutq5v.AccountType>(data['data']);
+    }
+    if (dataClassName == 'Budget') {
+      return deserialize<_idtyoogy.Budget>(data['data']);
+    }
+    if (dataClassName == 'Category') {
+      return deserialize<_iwxpkdmg.Category>(data['data']);
+    }
+    if (dataClassName == 'CategoryType') {
+      return deserialize<_igktowqs.CategoryType>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'AppThemeMode') {
+      return deserialize<_iirkz1c7.AppThemeMode>(data['data']);
+    }
+    if (dataClassName == 'DateFormatType') {
+      return deserialize<_iuc90dnx.DateFormatType>(data['data']);
+    }
+    if (dataClassName == 'UserSettings') {
+      return deserialize<_i99f9doz.UserSettings>(data['data']);
+    }
+    if (dataClassName == 'LedgerTransaction') {
+      return deserialize<_im0kneb8.LedgerTransaction>(data['data']);
+    }
+    if (dataClassName == 'TransactionType') {
+      return deserialize<_ijg0uxum.TransactionType>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

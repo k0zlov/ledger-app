@@ -27,21 +27,37 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.5
+  equatable: ^3.0.0
+  fl_chart: 1.3.2
   flutter:
     sdk: flutter
-  google_fonts: ^8.1.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  fpdart: ^1.2.0
+  get_it: ^9.3.0
+  go_router: ^18.1.4
+  intl: ^0.20.3
   ledger_client:
     path: ../ledger_client
+  material_ui: ^1.11.1
+  material_symbols_icons: 4.2960.0
+  serverpod_auth_idp_client: 4.1.2
   serverpod_auth_idp_flutter: 4.1.2
   serverpod_flutter: 4.1.2
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   # Used for agents to drive the app through the Dart MCP
+  bloc_test: ^10.0.1
+  build_runner: ^2.17.1
   flutter_driver:
     sdk: flutter
-  flutter_lints: '>=3.0.0 <7.0.0'
   flutter_test:
     sdk: flutter
+  go_router_builder: ^4.5.3
+  mocktail: ^1.0.5
+  very_good_analysis: 10.2.0
 
 dependency_overrides:
   flutter_secure_storage: ^10.0.0
@@ -51,6 +67,7 @@ dependency_overrides:
 
 # The following section is specific to Flutter.
 flutter:
+  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -69,6 +86,12 @@ flutter:
   # https://flutter.dev/assets-and-images/#from-packages
   assets:
     - assets/config.json
+    - assets/fonts/Inter-OFL.txt
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

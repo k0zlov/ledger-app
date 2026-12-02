@@ -1,0 +1,5 @@
+class: CategoryBreakdown
+fields:
+  category: Category
+  amount: int
+  percentage: double

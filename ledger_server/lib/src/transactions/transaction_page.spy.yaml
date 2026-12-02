@@ -1,0 +1,5 @@
+class: TransactionPage
+fields:
+  items: List<TransactionDetails>
+  totalCount: int
+  hasMore: bool

@@ -1,0 +1,9 @@
+enum: BudgetErrorReason
+serialized: byName
+values:
+  - invalidInput
+  - notFound
+  - invalidCategory
+  - archivedCategory
+  - duplicateBudget
+  - amountOutOfRange

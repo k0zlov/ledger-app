@@ -1,0 +1,7 @@
+enum: CategoryErrorReason
+serialized: byName
+values:
+  - invalidInput
+  - notFound
+  - duplicateName
+  - archived

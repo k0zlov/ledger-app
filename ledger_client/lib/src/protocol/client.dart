@@ -12,16 +12,130 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:ledger_client/src/protocol/accounts/account_summary.dart'
+    as _imnncr04;
+import 'package:ledger_client/src/protocol/accounts/create_account_request.dart'
+    as _i3c2h1te;
+import 'package:ledger_client/src/protocol/accounts/update_account_request.dart'
+    as _iklamkid;
+import 'package:ledger_client/src/protocol/analytics/analytics_filter.dart'
+    as _i1u97owm;
+import 'package:ledger_client/src/protocol/analytics/analytics_summary.dart'
+    as _i8z74lrc;
+import 'package:ledger_client/src/protocol/budgets/budget_overview.dart'
+    as _if4rzp37;
+import 'package:ledger_client/src/protocol/budgets/budget_summary.dart'
+    as _ivaye6zi;
+import 'package:ledger_client/src/protocol/budgets/create_budget_request.dart'
+    as _ijd9gjno;
+import 'package:ledger_client/src/protocol/budgets/month_period.dart'
+    as _i0djn3ut;
+import 'package:ledger_client/src/protocol/budgets/update_budget_request.dart'
+    as _i8yn8833;
+import 'package:ledger_client/src/protocol/categories/category.dart'
+    as _iouonsa3;
+import 'package:ledger_client/src/protocol/categories/category_type.dart'
+    as _iglkzhev;
+import 'package:ledger_client/src/protocol/categories/create_category_request.dart'
+    as _izwpu3f8;
+import 'package:ledger_client/src/protocol/categories/update_category_request.dart'
+    as _iphqeyvh;
+import 'package:ledger_client/src/protocol/dashboard/dashboard_summary.dart'
+    as _io58tv8z;
 import 'package:ledger_client/src/protocol/greetings/greeting.dart'
     as _i26b0r9t;
+import 'package:ledger_client/src/protocol/settings/update_user_settings_request.dart'
+    as _il433dm5;
 import 'package:ledger_client/src/protocol/settings/user_settings.dart'
     as _i6qh69q6;
+import 'package:ledger_client/src/protocol/transactions/create_transaction_request.dart'
+    as _ixghh9kt;
+import 'package:ledger_client/src/protocol/transactions/transaction_details.dart'
+    as _i4c6bfw8;
+import 'package:ledger_client/src/protocol/transactions/transaction_filter.dart'
+    as _i7a64n3l;
+import 'package:ledger_client/src/protocol/transactions/transaction_page.dart'
+    as _i9mu6z2t;
+import 'package:ledger_client/src/protocol/transactions/update_transaction_request.dart'
+    as _iwp3b3ue;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
+
+/// {@category Endpoint}
+class EndpointAccount extends _isc.EndpointRef {
+  EndpointAccount(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'account';
+
+  _ida.Future<List<_imnncr04.AccountSummary>> getAll({bool? includeArchived}) =>
+      caller.callServerEndpoint<List<_imnncr04.AccountSummary>>(
+        'account',
+        'getAll',
+        {'includeArchived': includeArchived},
+      );
+
+  _ida.Future<_imnncr04.AccountSummary> get(int id) =>
+      caller.callServerEndpoint<_imnncr04.AccountSummary>(
+        'account',
+        'get',
+        {'id': id},
+      );
+
+  _ida.Future<_imnncr04.AccountSummary> create(
+    _i3c2h1te.CreateAccountRequest request,
+  ) => caller.callServerEndpoint<_imnncr04.AccountSummary>(
+    'account',
+    'create',
+    {'request': request},
+  );
+
+  _ida.Future<_imnncr04.AccountSummary> update(
+    int id,
+    _iklamkid.UpdateAccountRequest request,
+  ) => caller.callServerEndpoint<_imnncr04.AccountSummary>(
+    'account',
+    'update',
+    {
+      'id': id,
+      'request': request,
+    },
+  );
+
+  _ida.Future<_imnncr04.AccountSummary> archive(int id) =>
+      caller.callServerEndpoint<_imnncr04.AccountSummary>(
+        'account',
+        'archive',
+        {'id': id},
+      );
+
+  _ida.Future<_imnncr04.AccountSummary> restore(int id) =>
+      caller.callServerEndpoint<_imnncr04.AccountSummary>(
+        'account',
+        'restore',
+        {'id': id},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointAnalytics extends _isc.EndpointRef {
+  EndpointAnalytics(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'analytics';
+
+  _ida.Future<_i8z74lrc.AnalyticsSummary> getOverview(
+    _i1u97owm.AnalyticsFilter filter,
+  ) => caller.callServerEndpoint<_i8z74lrc.AnalyticsSummary>(
+    'analytics',
+    'getOverview',
+    {'filter': filter},
+  );
+}
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
 /// endpoints, including the passwordless sign-in with one-time passwords, are
@@ -35,6 +149,21 @@ class EndpointEmailIdp extends _iaic.EndpointEmailOtpIdpBase {
 
   @override
   String get name => 'emailIdp';
+
+  @override
+  _ida.Future<_iacc.AuthSuccess> finishRegistration({
+    required String registrationToken,
+    required String password,
+    String? fullName,
+  }) => caller.callServerEndpoint<_iacc.AuthSuccess>(
+    'emailIdp',
+    'finishRegistration',
+    {
+      'registrationToken': registrationToken,
+      'password': password,
+      'fullName': fullName,
+    },
+  );
 
   /// Starts a passwordless login by sending a one-time password to [email].
   ///
@@ -197,33 +326,6 @@ class EndpointEmailIdp extends _iaic.EndpointEmailOtpIdpBase {
     },
   );
 
-  /// Completes a new account registration, creating a new auth user with a
-  /// profile and attaching the given email account to it.
-  ///
-  /// Throws an [EmailAccountRequestException] in case of errors, with reason:
-  /// - [EmailAccountRequestExceptionReason.expired] if the account request has
-  ///   already expired.
-  /// - [EmailAccountRequestExceptionReason.policyViolation] if the password
-  ///   does not comply with the password policy.
-  /// - [EmailAccountRequestExceptionReason.invalid] if the [registrationToken]
-  ///   is invalid.
-  ///
-  /// Throws an [AuthUserBlockedException] if the auth user is blocked.
-  ///
-  /// Returns a session for the newly created user.
-  @override
-  _ida.Future<_iacc.AuthSuccess> finishRegistration({
-    required String registrationToken,
-    required String password,
-  }) => caller.callServerEndpoint<_iacc.AuthSuccess>(
-    'emailIdp',
-    'finishRegistration',
-    {
-      'registrationToken': registrationToken,
-      'password': password,
-    },
-  );
-
   /// Requests a password reset for [email].
   ///
   /// If the email address is registered, an email with reset instructions will
@@ -365,6 +467,155 @@ class EndpointUserInitialization extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointUserProfile extends _isc.EndpointRef {
+  EndpointUserProfile(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'userProfile';
+
+  _ida.Future<_iacc.UserProfileModel> setFullName(String fullName) =>
+      caller.callServerEndpoint<_iacc.UserProfileModel>(
+        'userProfile',
+        'setFullName',
+        {'fullName': fullName},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointBudget extends _isc.EndpointRef {
+  EndpointBudget(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'budget';
+
+  _ida.Future<_if4rzp37.BudgetOverview> getOverview(
+    _i0djn3ut.MonthPeriod period,
+  ) => caller.callServerEndpoint<_if4rzp37.BudgetOverview>(
+    'budget',
+    'getOverview',
+    {'period': period},
+  );
+
+  _ida.Future<List<_ivaye6zi.BudgetSummary>> getAll(
+    _i0djn3ut.MonthPeriod period,
+  ) => caller.callServerEndpoint<List<_ivaye6zi.BudgetSummary>>(
+    'budget',
+    'getAll',
+    {'period': period},
+  );
+
+  _ida.Future<_ivaye6zi.BudgetSummary> get(int id) =>
+      caller.callServerEndpoint<_ivaye6zi.BudgetSummary>(
+        'budget',
+        'get',
+        {'id': id},
+      );
+
+  _ida.Future<_ivaye6zi.BudgetSummary> create(
+    _ijd9gjno.CreateBudgetRequest request,
+  ) => caller.callServerEndpoint<_ivaye6zi.BudgetSummary>(
+    'budget',
+    'create',
+    {'request': request},
+  );
+
+  _ida.Future<_ivaye6zi.BudgetSummary> update(
+    int id,
+    _i8yn8833.UpdateBudgetRequest request,
+  ) => caller.callServerEndpoint<_ivaye6zi.BudgetSummary>(
+    'budget',
+    'update',
+    {
+      'id': id,
+      'request': request,
+    },
+  );
+
+  _ida.Future<void> delete(int id) => caller.callServerEndpoint<void>(
+    'budget',
+    'delete',
+    {'id': id},
+  );
+}
+
+/// {@category Endpoint}
+class EndpointCategory extends _isc.EndpointRef {
+  EndpointCategory(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'category';
+
+  _ida.Future<List<_iouonsa3.Category>> getAll({
+    _iglkzhev.CategoryType? type,
+    bool? includeArchived,
+  }) => caller.callServerEndpoint<List<_iouonsa3.Category>>(
+    'category',
+    'getAll',
+    {
+      'type': type,
+      'includeArchived': includeArchived,
+    },
+  );
+
+  _ida.Future<_iouonsa3.Category> get(int id) =>
+      caller.callServerEndpoint<_iouonsa3.Category>(
+        'category',
+        'get',
+        {'id': id},
+      );
+
+  _ida.Future<_iouonsa3.Category> create(
+    _izwpu3f8.CreateCategoryRequest request,
+  ) => caller.callServerEndpoint<_iouonsa3.Category>(
+    'category',
+    'create',
+    {'request': request},
+  );
+
+  _ida.Future<_iouonsa3.Category> update(
+    int id,
+    _iphqeyvh.UpdateCategoryRequest request,
+  ) => caller.callServerEndpoint<_iouonsa3.Category>(
+    'category',
+    'update',
+    {
+      'id': id,
+      'request': request,
+    },
+  );
+
+  _ida.Future<_iouonsa3.Category> archive(int id) =>
+      caller.callServerEndpoint<_iouonsa3.Category>(
+        'category',
+        'archive',
+        {'id': id},
+      );
+
+  _ida.Future<_iouonsa3.Category> restore(int id) =>
+      caller.callServerEndpoint<_iouonsa3.Category>(
+        'category',
+        'restore',
+        {'id': id},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointDashboard extends _isc.EndpointRef {
+  EndpointDashboard(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'dashboard';
+
+  _ida.Future<_io58tv8z.DashboardSummary> getOverview(
+    _i0djn3ut.MonthPeriod period,
+  ) => caller.callServerEndpoint<_io58tv8z.DashboardSummary>(
+    'dashboard',
+    'getOverview',
+    {'period': period},
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -381,6 +632,78 @@ class EndpointGreeting extends _isc.EndpointRef {
         'hello',
         {'name': name},
       );
+}
+
+/// {@category Endpoint}
+class EndpointUserSettings extends _isc.EndpointRef {
+  EndpointUserSettings(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'userSettings';
+
+  _ida.Future<_i6qh69q6.UserSettings> get() =>
+      caller.callServerEndpoint<_i6qh69q6.UserSettings>(
+        'userSettings',
+        'get',
+        {},
+      );
+
+  _ida.Future<_i6qh69q6.UserSettings> update(
+    _il433dm5.UpdateUserSettingsRequest request,
+  ) => caller.callServerEndpoint<_i6qh69q6.UserSettings>(
+    'userSettings',
+    'update',
+    {'request': request},
+  );
+}
+
+/// {@category Endpoint}
+class EndpointTransaction extends _isc.EndpointRef {
+  EndpointTransaction(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'transaction';
+
+  _ida.Future<_i9mu6z2t.TransactionPage> getAll(
+    _i7a64n3l.TransactionFilter filter,
+  ) => caller.callServerEndpoint<_i9mu6z2t.TransactionPage>(
+    'transaction',
+    'getAll',
+    {'filter': filter},
+  );
+
+  _ida.Future<_i4c6bfw8.TransactionDetails> get(int id) =>
+      caller.callServerEndpoint<_i4c6bfw8.TransactionDetails>(
+        'transaction',
+        'get',
+        {'id': id},
+      );
+
+  _ida.Future<_i4c6bfw8.TransactionDetails> create(
+    _ixghh9kt.CreateTransactionRequest request,
+  ) => caller.callServerEndpoint<_i4c6bfw8.TransactionDetails>(
+    'transaction',
+    'create',
+    {'request': request},
+  );
+
+  _ida.Future<_i4c6bfw8.TransactionDetails> update(
+    int id,
+    _iwp3b3ue.UpdateTransactionRequest request,
+  ) => caller.callServerEndpoint<_i4c6bfw8.TransactionDetails>(
+    'transaction',
+    'update',
+    {
+      'id': id,
+      'request': request,
+    },
+  );
+
+  _ida.Future<void> delete(int id) => caller.callServerEndpoint<void>(
+    'transaction',
+    'delete',
+    {'id': id},
+  );
 }
 
 class Modules {
@@ -421,12 +744,24 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    account = EndpointAccount(this);
+    analytics = EndpointAnalytics(this);
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
     userInitialization = EndpointUserInitialization(this);
+    userProfile = EndpointUserProfile(this);
+    budget = EndpointBudget(this);
+    category = EndpointCategory(this);
+    dashboard = EndpointDashboard(this);
     greeting = EndpointGreeting(this);
+    userSettings = EndpointUserSettings(this);
+    transaction = EndpointTransaction(this);
     modules = Modules(this);
   }
+
+  late final EndpointAccount account;
+
+  late final EndpointAnalytics analytics;
 
   late final EndpointEmailIdp emailIdp;
 
@@ -434,16 +769,36 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointUserInitialization userInitialization;
 
+  late final EndpointUserProfile userProfile;
+
+  late final EndpointBudget budget;
+
+  late final EndpointCategory category;
+
+  late final EndpointDashboard dashboard;
+
   late final EndpointGreeting greeting;
+
+  late final EndpointUserSettings userSettings;
+
+  late final EndpointTransaction transaction;
 
   late final Modules modules;
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'account': account,
+    'analytics': analytics,
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'userInitialization': userInitialization,
+    'userProfile': userProfile,
+    'budget': budget,
+    'category': category,
+    'dashboard': dashboard,
     'greeting': greeting,
+    'userSettings': userSettings,
+    'transaction': transaction,
   };
 
   @override

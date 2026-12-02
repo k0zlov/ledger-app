@@ -1,17 +1,12 @@
+import 'package:ledger_server/src/auth/default_categories.dart';
+import 'package:ledger_server/src/auth/session_user.dart';
+import 'package:ledger_server/src/categories/category_names.dart';
+import 'package:ledger_server/src/generated/protocol.dart';
 import 'package:serverpod/serverpod.dart';
-import 'package:serverpod_auth_idp_server/core.dart';
-
-import '../generated/protocol.dart';
-import 'default_categories.dart';
 
 class UserInitializationService {
   static Future<UserSettings> ensureInitialized(Session session) async {
-    final authUserId = session.authenticated?.authUserId;
-    if (authUserId == null) {
-      throw NotAuthorizedException(
-        reason: AuthenticationFailureReason.unauthenticated,
-      );
-    }
+    final authUserId = requireAuthUserId(session);
 
     return session.db.transaction(
       (transaction) async {
@@ -54,21 +49,35 @@ class UserInitializationService {
           ),
           transaction: transaction,
         );
+        await lockCategoryWrites(session, authUserId, transaction);
+        final existingCategories = await Category.db.find(
+          session,
+          where: (t) => t.authUserId.equals(authUserId),
+          transaction: transaction,
+        );
+        final existingNames = {
+          for (final category in existingCategories)
+            (category.type, categoryNameKey(category.name)),
+        };
         await Category.db.insert(
           session,
           [
             for (final MapEntry(key: type, value: definitions)
                 in defaultCategories.entries)
               for (final definition in definitions)
-                Category(
-                  authUserId: authUserId,
-                  name: definition.name,
-                  type: type,
-                  icon: definition.icon,
-                  color: definition.color,
-                  createdAt: now,
-                  updatedAt: now,
-                ),
+                if (!existingNames.contains((
+                  type,
+                  categoryNameKey(definition.name),
+                )))
+                  Category(
+                    authUserId: authUserId,
+                    name: definition.name,
+                    type: type,
+                    icon: definition.icon,
+                    color: definition.color,
+                    createdAt: now,
+                    updatedAt: now,
+                  ),
           ],
           transaction: transaction,
           noReturn: true,

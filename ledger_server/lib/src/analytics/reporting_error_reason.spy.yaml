@@ -1,0 +1,6 @@
+enum: ReportingErrorReason
+serialized: byName
+values:
+  - invalidPeriod
+  - accountNotFound
+  - amountOutOfRange

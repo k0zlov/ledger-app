@@ -40,3 +40,70 @@ database transaction as the corresponding write where related rows are involved.
   `DateTime.utc(year, month, day)` using the selected calendar components.
   Update `updatedAt` on writes. Use the stored UTC calendar components when
   displaying a transaction date.
+
+## Account and category writes
+
+Account edits, archives, and restores acquire `FOR UPDATE` on the owned account
+row in a `READ COMMITTED` transaction. Archiving calculates the balance after
+acquiring the lock and holds it through commit. Balance reads combine account
+rows and grouped transaction movements in one snapshot. Transaction amounts and
+opening balances use integer arithmetic.
+
+Category writes and default seeding serialize per user with `FOR NO KEY UPDATE`
+on the owning auth row in a `READ COMMITTED` transaction. The active-name check
+uses the trimmed, lowercase name within that user's category type. Any future
+category writer must take the same lock and apply the same check. This is a
+service-level guarantee, so direct database writes can bypass it.
+
+## Transaction writes and dates
+
+Transaction writes use `READ COMMITTED`. An edit or delete first locks the owned
+transaction row with `FOR UPDATE`. All writes then lock the union of prior and
+resulting account rows with `FOR UPDATE` in ascending ID order, followed by the
+union of prior and resulting category rows with `FOR SHARE` in ascending ID
+order. Account archiving reads balances without locking transaction rows, and
+category writers acquire the auth-user lock before category writes. Transaction
+writes never acquire that category-writer lock. This ordering lets a write
+finish before an archive, or observe the committed archive before validating.
+
+Under those locks, the transaction service rejects new archived references and
+compares signed before-and-after contributions per account. A retained archived
+account may keep its contribution, and a retained archived category must still
+match the transaction type. Keep existing references readable after a category
+is archived.
+
+Serverpod serializes `DateTime` values as UTC instants. Clients should encode a
+selected calendar day as `DateTime.utc(year, month, day)` before sending
+transaction dates and filter bounds. The service normalizes the received date
+components to UTC midnight. End-date filters include the full selected day.
+
+## Budget writes and reporting
+
+Budget creation locks the owned expense category with `FOR SHARE` in the same
+`READ COMMITTED` transaction as the insert. Category archival takes a conflicting
+row lock during its update, so creation either precedes the archive or sees it
+and rejects the new reference. PostgreSQL's existing owner/category/year/month
+unique index arbitrates concurrent inserts. Amount updates and deletions first
+lock the owned budget row with `FOR UPDATE`. They leave category references
+unchanged, so an archived category remains valid on an existing budget.
+
+Budget reads use `REPEATABLE READ` so budget limits, category details, spending
+totals, and the breakdown come from one snapshot. Monthly spending groups
+expenses by category in PostgreSQL over the half-open UTC month. Budget usage
+uses budgeted spending, and category share uses total expenses as its denominator.
+
+## Dashboard and Analytics reporting
+
+Each overview uses one `REPEATABLE READ` transaction for all dependent reads.
+The reporting queries group owned income and expenses by UTC calendar month in
+PostgreSQL across six consecutive months. The service fills missing months with
+zeros and uses the last point for the selected-month summary. A selected account
+filters the grouped series and the expense breakdown by `accountId` after an
+ownership check. Archived accounts and categories remain available for history.
+
+The Dashboard uses the account balance service over all owned accounts for its
+current balance, independent of the selected month. Transfers affect both
+accounts and cancel in the total, and are excluded from cash flow and spending
+statistics. One selected-month expense aggregation supplies the breakdown and
+budget preview spending, and recent transactions are limited in PostgreSQL
+before batch loading their related records.

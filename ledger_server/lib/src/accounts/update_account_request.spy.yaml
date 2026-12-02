@@ -1,0 +1,7 @@
+class: UpdateAccountRequest
+fields:
+  name: String?
+  type: AccountType?
+  initialBalance: int?
+  icon: String?
+  color: String?

@@ -1,0 +1,9 @@
+class: CreateTransactionRequest
+fields:
+  type: TransactionType
+  accountId: int
+  destinationAccountId: int?
+  categoryId: int?
+  amount: int
+  description: String?
+  date: DateTime

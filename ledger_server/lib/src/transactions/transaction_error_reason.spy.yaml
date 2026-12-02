@@ -1,0 +1,10 @@
+enum: TransactionErrorReason
+serialized: byName
+values:
+  - invalidInput
+  - notFound
+  - invalidReference
+  - archivedReference
+  - categoryMismatch
+  - invalidTransfer
+  - balanceOutOfRange

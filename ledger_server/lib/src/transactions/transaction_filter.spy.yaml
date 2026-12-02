@@ -1,0 +1,11 @@
+class: TransactionFilter
+fields:
+  search: String?
+  type: TransactionType?
+  accountId: int?
+  categoryId: int?
+  startDate: DateTime?
+  endDate: DateTime?
+  sort: TransactionSort, default=dateDescending
+  offset: int, default=0
+  limit: int, default=20

@@ -1,0 +1,6 @@
+class: CreateBudgetRequest
+fields:
+  categoryId: int
+  amount: int
+  month: int
+  year: int

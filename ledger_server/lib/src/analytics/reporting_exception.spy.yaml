@@ -1,0 +1,5 @@
+exception: ReportingException
+fields:
+  reason: ReportingErrorReason
+  message: String
+  field: String?

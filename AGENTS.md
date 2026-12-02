@@ -1,5 +1,7 @@
 # Flutter & Serverpod project
 
+Ledger v2 is a personal finance application. The Flutter app includes authenticated dashboards, transactions, accounts and categories, budgets, analytics, and server-backed Settings in English and Ukrainian. Serverpod owns financial calculations and user preferences. The Flutter app formats integer minor units using the signed-in user's global currency, locale, and date format.
+
 This project is a Flutter app (frontend) backed by a Serverpod server (backend). Always build the app's backend with Serverpod.
 Build for multiple users, use Serverpod's built-in authentication, which is already set up in `lib/server.dart`.
 
@@ -47,5 +49,3 @@ If the user asks you to test the app:
 3. Use `flutter_driver` (`dart` MCP) to navigate through the app
 
 The app is launched from `ledger_flutter/lib/driver.dart`, which starts the Flutter driver extension with text entry emulation turned off so the app stays usable by hand. To let the driver type, set `enableTextEntryEmulation: true` there and `hot_restart` the app.
-
-IMPORTANT: After building the first version of the app, update this AGENTS.md file with information about the app we're building. KEEP the info about the MCP server and the checklist. Remove this paragraph.

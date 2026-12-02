@@ -1,0 +1,565 @@
+{
+  "@@locale": "en",
+  "settings": "Settings",
+  "manageYourPreferences": "Manage your preferences",
+  "general": "General",
+  "language": "Language",
+  "defaultCurrency": "Default Currency",
+  "dateFormat": "Date Format",
+  "appearance": "Appearance",
+  "colorTheme": "Color theme",
+  "chooseHowLedgerAppears": "Choose how Ledger appears.",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "notifications": "Notifications",
+  "budgetLimitAlerts": "Budget Limit Alerts",
+  "monthlyReports": "Monthly Reports",
+  "forecastUpdates": "Forecast Updates",
+  "notificationDeliveryUnavailable": "These preferences are saved. Notification delivery is unavailable.",
+  "budgetAlertHelp": "Get notified when spending nears a budget limit.",
+  "monthlyReportHelp": "Receive a summary of your monthly activity.",
+  "dataPrivacy": "Data & Privacy",
+  "exportTransactions": "Export Transactions",
+  "importData": "Import Data",
+  "privacyInformation": "Privacy Information",
+  "privacyDetails": "Ledger stores your financial records and preferences on the server. Access to your records requires an authenticated session. Signing out clears the active session on this device.",
+  "applicationInformation": "Application information",
+  "accountManagement": "Account Management",
+  "manageYourLedgerAccount": "Manage your Ledger account.",
+  "deleteAccount": "Delete Account",
+  "unavailable": "Unavailable",
+  "savingPreferences": "Saving preferences",
+  "couldNotSavePreferences": "Could not save preferences",
+  "reloadPreferences": "Reload Preferences",
+  "chooseCurrency": "Choose Currency",
+  "searchCurrencies": "Search currencies",
+  "codeNameOrSymbol": "Code, name, or symbol",
+  "noMatchingCurrencies": "No matching currencies",
+  "currencyDisplayHelp": "Changes the display currency. Stored amounts stay the same.",
+  "dashboard": "Dashboard",
+  "home": "Home",
+  "transactions": "Transactions",
+  "analytics": "Analytics",
+  "budgets": "Budgets",
+  "accounts": "Accounts",
+  "categories": "Categories",
+  "primaryNavigation": "Primary navigation",
+  "profile": "Profile",
+  "form": "Form",
+  "categoryBreakdown": "Category Breakdown",
+  "noCategorySpending": "No category spending",
+  "totalIncome": "Total Income",
+  "income": "Income",
+  "totalExpenses": "Total Expenses",
+  "expenses": "Expenses",
+  "netCashFlow": "Net Cash Flow",
+  "incomeMinusExpenses": "Income minus expenses",
+  "savingsRate": "Savings Rate",
+  "netCashFlowIncome": "Net cash flow / income",
+  "incomeVsExpenses": "Income vs Expenses",
+  "incomeExpenses": "Income & expenses",
+  "noCashFlowHistory": "No cash flow history",
+  "spendingTrend": "Spending Trend",
+  "noSpendingHistory": "No spending history",
+  "spendingByCategory": "Spending by Category",
+  "expenseDistribution": "Expense Distribution",
+  "noExpensesForTheseFilters": "No expenses for these filters",
+  "understandYourFinancialTrends": "Understand your financial trends",
+  "analyticsAccountUnavailable": "The selected account is unavailable. Showing all accounts.",
+  "couldNotLoadAccountFilters": "Could not load account filters",
+  "retryAccounts": "Retry Accounts",
+  "refreshingAnalytics": "Refreshing analytics",
+  "couldNotLoadAnalytics": "Could not load analytics",
+  "tryAgain": "Try Again",
+  "loadingAnalytics": "Loading analytics",
+  "reportingMonth": "Reporting month",
+  "reportingMonthHeading": "Reporting Month",
+  "allAccounts": "All Accounts",
+  "overview": "Overview",
+  "forecast": "Forecast",
+  "expenseForecast": "Expense Forecast",
+  "forecastingIsUnavailable": "Forecasting is unavailable",
+  "forecastHistoricalHelp": "Review historical income and spending in Overview or Categories.",
+  "expense": "Expense",
+  "transfer": "Transfer",
+  "editCategory": "Edit Category",
+  "addCategory": "Add Category",
+  "saveChanges": "Save Changes",
+  "categoryName": "Category name",
+  "categoryType": "Category type",
+  "existingTransactionsAndBudgetsWillKeepThisCategory": "Existing transactions and budgets will keep this category.",
+  "couldNotArchiveCategory": "Could not archive category",
+  "couldNotRestoreCategory": "Could not restore category",
+  "couldNotLoadCategories": "Could not load categories",
+  "loadingCategories": "Loading categories",
+  "refreshingCategories": "Refreshing categories",
+  "activeCategories": "Active Categories",
+  "noActiveCategories": "No active categories",
+  "archivedCategories": "Archived Categories",
+  "noArchivedCategories": "No archived categories",
+  "restoreCategory": "Restore Category",
+  "archiveCategory": "Archive Category",
+  "restoreThisCategoryBeforeEditingIt": "Restore this category before editing it.",
+  "couldNotDeleteBudget": "Could not delete budget",
+  "updatingBudgets": "Updating budgets",
+  "couldNotLoadBudgets": "Could not load budgets",
+  "loadingBudgets": "Loading budgets",
+  "categoryBudgets": "Category Budgets",
+  "noBudgetsThisMonth": "No budgets this month",
+  "unbudgetedSpendingHelp": "This month has expenses. Budget usage counts spending in categories with a budget.",
+  "createBudget": "Create Budget",
+  "trackYourSpendingLimits": "Track your spending limits",
+  "totalBudget": "Total Budget",
+  "totalSpent": "Total Spent",
+  "remaining": "Remaining",
+  "budgetUsage": "Budget Usage",
+  "editBudget": "Edit Budget",
+  "deleteBudget": "Delete Budget",
+  "noExpensesThisMonth": "No expenses this month",
+  "budgetUsed": "Budget used",
+  "deleteBudgetQuestion": "Delete Budget?",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "expenseCategory": "Expense category",
+  "noEligibleExpenseCategories": "No eligible expense categories",
+  "chooseAnotherMonthOrAddAnActiveExpenseCategory": "Choose another month or add an active expense category.",
+  "manageCategories": "Manage Categories",
+  "selectAnExpenseCategory": "Select an expense category",
+  "categoriesWithABudgetForThisMonthAreExcluded": "Categories with a budget for this month are excluded.",
+  "budgetAmount": "Budget amount",
+  "invalidBudgetAmount": "Enter an amount greater than zero with at most two decimal places.",
+  "selectExpenseCategoryError": "Select an expense category.",
+  "cashWallet": "Cash Wallet",
+  "bankAccount": "Bank Account",
+  "savingsAccount": "Savings Account",
+  "other": "Other",
+  "editAccount": "Edit Account",
+  "addAccount": "Add Account",
+  "accountName": "Account name",
+  "accountType": "Account type",
+  "openingBalance": "Opening balance",
+  "historicalTransactionsWillRemainAvailable": "Historical transactions will remain available.",
+  "couldNotArchiveAccount": "Could not archive account",
+  "couldNotRestoreAccount": "Could not restore account",
+  "couldNotLoadAccounts": "Could not load accounts",
+  "loadingAccounts": "Loading accounts",
+  "refreshingAccounts": "Refreshing accounts",
+  "yourAccounts": "Your Accounts",
+  "manageAccountsAndCategories": "Manage accounts and categories",
+  "hideArchivedAccounts": "Hide Archived Accounts",
+  "showArchivedAccounts": "Show Archived Accounts",
+  "refreshAccounts": "Refresh Accounts",
+  "noActiveAccounts": "No active accounts",
+  "archivedAccounts": "Archived Accounts",
+  "loadingArchivedAccounts": "Loading archived accounts",
+  "noArchivedAccounts": "No archived accounts",
+  "archivedAccountsUnavailable": "Archived accounts unavailable",
+  "manageYourAccountsAndBalances": "Manage your accounts and balances",
+  "totalBalance": "Total Balance",
+  "activeAccounts": "Active Accounts",
+  "availableBalance": "Available balance",
+  "viewTransactions": "View Transactions",
+  "restoreAccount": "Restore Account",
+  "archiveAccount": "Archive Account",
+  "recentAccountActivity": "Recent Account Activity",
+  "viewAll": "View All",
+  "couldNotLoadRecentActivity": "Could not load recent activity",
+  "loadingRecentActivity": "Loading recent activity",
+  "noRecentAccountActivity": "No recent account activity",
+  "restoreThisAccountBeforeEditingIt": "Restore this account before editing it.",
+  "invalidOpeningBalance": "Enter an opening balance with at most two decimal places.",
+  "enterYourPassword": "Enter your password.",
+  "enterANameOf1To100Characters": "Enter a name of 1 to 100 characters.",
+  "enterAValidEmailAddress": "Enter a valid email address.",
+  "useAtLeast8Characters": "Use at least 8 characters.",
+  "removeSpacesAtTheBeginningAndEnd": "Remove spaces at the beginning and end.",
+  "passwordsDoNotMatch": "Passwords do not match.",
+  "enterTheVerificationCode": "Enter the verification code.",
+  "ledgerIsUnavailable": "Ledger is unavailable",
+  "settingUpLedger": "Setting Up Ledger",
+  "signingOut": "Signing Out",
+  "openingLedger": "Opening Ledger",
+  "pleaseWait": "Please wait.",
+  "welcomeBack": "Welcome Back",
+  "signInToContinueManagingYourFinances": "Sign in to continue managing your finances.",
+  "signInToManageYourFinances": "Sign in to manage your finances.",
+  "rememberMe": "Remember Me",
+  "forgotPassword": "Forgot Password?",
+  "signIn": "Sign In",
+  "signUpPrompt": "Don’t have an account?",
+  "signUp": "Sign Up",
+  "signInPrompt": "Already have an account?",
+  "enterTheVerificationCodeSentToYourEmailAddress": "Enter the verification code sent to your email address.",
+  "createYourAccount": "Create Your Account",
+  "getStartedWithLedger": "Get started with Ledger.",
+  "createAccount": "Create Account",
+  "backToSignIn": "Back to Sign In",
+  "resetYourPassword": "Reset Your Password",
+  "enterYourEmailAddressToRequestAPasswordResetCode": "Enter your email address to request a password reset code.",
+  "sendResetCode": "Send Reset Code",
+  "enterTheVerificationCodeToResetYourPassword": "Enter the verification code to reset your password.",
+  "recoveryEmailSent": "If an account exists for this email address, password reset instructions will be sent.",
+  "chooseANewPassword": "Choose a New Password",
+  "enterAndConfirmYourNewLedgerPassword": "Enter and confirm your new Ledger password.",
+  "resetPassword": "Reset Password",
+  "passwordReset": "Password Reset",
+  "youCanNowSignInWithYourNewPassword": "You can now sign in with your new password.",
+  "completeRegistration": "Complete Registration",
+  "checkYourEmail": "Check Your Email",
+  "yourEmailHasBeenVerified": "Your email has been verified.",
+  "verifyCode": "Verify Code",
+  "aNewCodeWasRequested": "A new code was requested.",
+  "resendCode": "Resend Code",
+  "fullName": "Full Name",
+  "enterYourFullName": "Enter your full name",
+  "emailAddress": "Email Address",
+  "enterYourEmailAddress": "Enter your email address",
+  "newPassword": "New Password",
+  "password": "Password",
+  "enterYourPasswordHint": "Enter your password",
+  "confirmPassword": "Confirm Password",
+  "confirmYourPassword": "Confirm your password",
+  "verificationCode": "Verification Code",
+  "enterYourVerificationCode": "Enter your verification code",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "yourSessionHasExpiredSignInAgain": "Your session has expired. Sign in again.",
+  "enterAnAmountGreaterThanZero": "Enter an amount greater than zero.",
+  "pleaseSelectAnAccount": "Please select an account.",
+  "pleaseSelectADestinationAccount": "Please select a destination account.",
+  "chooseADifferentDestinationAccount": "Choose a different destination account.",
+  "pleaseSelectACategory": "Please select a category.",
+  "enterAValidCalendarDate": "Enter a valid calendar date.",
+  "invalidTransactionDescription": "Enter at most 500 characters without null characters.",
+  "account": "Account",
+  "category": "Category",
+  "allCategories": "All Categories",
+  "newestFirst": "Newest First",
+  "oldestFirst": "Oldest First",
+  "highestAmount": "Highest Amount",
+  "lowestAmount": "Lowest Amount",
+  "allDates": "All Dates",
+  "filters": "Filters",
+  "reportingPeriod": "Reporting Period",
+  "applyFilters": "Apply Filters",
+  "thisMonth": "This Month",
+  "previousMonth": "Previous Month",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "endDateMustBeOnOrAfterTheStartDate": "End date must be on or after the start date.",
+  "sort": "Sort",
+  "clearFilters": "Clear Filters",
+  "couldNotLoadAccountAndCategoryFilters": "Could not load account and category filters",
+  "manageAndReviewYourFinancialActivity": "Manage and review your financial activity",
+  "importReceipt": "Import Receipt",
+  "addTransaction": "Add Transaction",
+  "search": "Search",
+  "searchTransactions": "Search transactions...",
+  "period": "Period",
+  "all": "All",
+  "transfers": "Transfers",
+  "allTransactions": "All Transactions",
+  "refreshingTransactions": "Refreshing transactions",
+  "couldNotLoadMoreTransactions": "Could not load more transactions",
+  "couldNotLoadTransactions": "Could not load transactions",
+  "loadingTransactions": "Loading transactions",
+  "noMatchingTransactions": "No matching transactions",
+  "noTransactionsYet": "No transactions yet",
+  "loading": "Loading…",
+  "loadMore": "Load More",
+  "receiptScanningUnavailable": "Receipt scanning unavailable",
+  "youCanEnterTheTransactionDetailsManually": "You can enter the transaction details manually.",
+  "close": "Close",
+  "deleteTransactionQuestion": "Delete transaction?",
+  "thisTransactionWillBePermanentlyRemoved": "This transaction will be permanently removed.",
+  "editTransaction": "Edit Transaction",
+  "saveTransaction": "Save Transaction",
+  "deleteTransaction": "Delete Transaction",
+  "back": "Back",
+  "loadingTransaction": "Loading transaction",
+  "couldNotLoadTransaction": "Could not load transaction",
+  "scanReceipt": "Scan Receipt",
+  "couldNotRefreshAccountsAndCategories": "Could not refresh accounts and categories",
+  "noActiveAccountsAvailable": "No active accounts available",
+  "aTransferRequiresTwoAccounts": "A transfer requires two accounts",
+  "noMatchingActiveCategoriesAvailable": "No matching active categories available",
+  "amount": "Amount",
+  "selectCategory": "Select category",
+  "fromAccount": "From Account",
+  "selectAccount": "Select account",
+  "toAccount": "To Account",
+  "selectDestinationAccount": "Select destination account",
+  "date": "Date",
+  "descriptionOptional": "Description (optional)",
+  "addADescription": "Add a description…",
+  "signOut": "Sign Out",
+  "noExpenseCategoriesThisMonth": "No expense categories this month",
+  "refreshingDashboard": "Refreshing Dashboard",
+  "couldNotLoadDashboard": "Could not load Dashboard",
+  "couldNotRefreshDashboard": "Could not refresh Dashboard",
+  "loadingDashboard": "Loading Dashboard",
+  "yourFinancesAtAGlance": "Your finances at a glance",
+  "recentTransactions": "Recent Transactions",
+  "noTransactionsThisMonth": "No transactions this month",
+  "budgetsForecast": "Budgets & Forecast",
+  "viewAllBudgets": "View All Budgets",
+  "noBudgetsConfiguredForThisMonth": "No budgets configured for this month",
+  "nextMonthForecast": "Next Month Forecast",
+  "forecastUnavailable": "Forecast unavailable",
+  "refreshOverview": "Refresh Overview",
+  "previousYear": "Previous year",
+  "nextYear": "Next year",
+  "onTrack": "On track",
+  "nearLimit": "Near limit",
+  "atLimit": "At limit",
+  "exceeded": "Exceeded",
+  "noChartData": "No chart data",
+  "invalidRecordName": "Enter a non-empty name of at most 100 characters.",
+  "selectAValidIcon": "Select a valid icon.",
+  "selectAValidColor": "Select a valid color.",
+  "wallet": "Wallet",
+  "bank": "Bank",
+  "card": "Card",
+  "savings": "Savings",
+  "cash": "Cash",
+  "groceries": "Groceries",
+  "dining": "Dining",
+  "transport": "Transport",
+  "shopping": "Shopping",
+  "health": "Health",
+  "entertainment": "Entertainment",
+  "education": "Education",
+  "work": "Work",
+  "gift": "Gift",
+  "teal": "Teal",
+  "blue": "Blue",
+  "violet": "Violet",
+  "amber": "Amber",
+  "pink": "Pink",
+  "lime": "Lime",
+  "orange": "Orange",
+  "cyan": "Cyan",
+  "green": "Green",
+  "red": "Red",
+  "slate": "Slate",
+  "icon": "Icon",
+  "color": "Color",
+  "archive": "Archive",
+  "loadingDetails": "Loading details",
+  "couldNotOpenThisRecord": "Could not open this record",
+  "ops": "Ops",
+  "accountNotFound": "Account not found.",
+  "categoryNotFound": "Category not found.",
+  "budgetNotFound": "Budget not found.",
+  "transactionNotFound": "Transaction not found.",
+  "chooseASupportedCurrencyCode": "Choose a supported currency code.",
+  "chooseASupportedLanguage": "Choose a supported language.",
+  "invalidCredentialsCheckYourEmailAndPassword": "Invalid credentials. Check your email and password.",
+  "theVerificationCodeIsIncorrect": "The verification code is incorrect.",
+  "theCodeHasExpiredRequestANewCode": "The code has expired. Request a new code.",
+  "tooManyAttemptsTryAgainLater": "Too many attempts. Try again later.",
+  "authenticationIsUnavailableTryAgain": "Authentication is unavailable. Try again.",
+  "networkUnavailable": "Could not connect to Ledger. Check your connection and try again.",
+  "requestFailed": "Ledger could not complete the request. Try again.",
+  "checkTheDetailsAndTryAgain": "Check the details and try again.",
+  "signInAgainToContinue": "Sign in again to continue.",
+  "thereIsAlreadyABudgetForThisCategoryAndMonth": "There is already a budget for this category and month.",
+  "anActiveCategoryWithThisNameAlreadyExists": "An active category with this name already exists.",
+  "anAccountMustHaveAZeroBalanceToBeArchived": "An account must have a zero balance to be archived.",
+  "restoreTheArchivedRecordBeforeMakingThisChange": "Restore the archived record before making this change.",
+  "thisRecordIsUnavailable": "This record is unavailable.",
+  "chooseAnActiveAccountOrCategory": "Choose an active account or category.",
+  "theSelectedCategoryDoesNotMatchTheTransactionType": "The selected category does not match the transaction type.",
+  "thisChangeConflictsWithAnExistingRecord": "This change conflicts with an existing record.",
+  "theEmailOrPasswordIsIncorrect": "The email or password is incorrect.",
+  "thisVerificationCodeHasExpired": "This verification code has expired.",
+  "thisVerificationCodeIsInvalid": "This verification code is invalid.",
+  "thisAccountIsBlocked": "This account is blocked.",
+  "signOutBeforeSigningInAgain": "Sign out before signing in again.",
+  "youDoNotHaveAccessToThisAction": "You do not have access to this action.",
+  "theRequestedResourceCouldNotBeFound": "The requested resource could not be found.",
+  "checkTheAuthenticationRequirementsAndTryAgain": "Check the authentication requirements and try again.",
+  "aBudgetAlreadyExistsForThisCategoryAndMonth": "A budget already exists for this category and month.",
+  "anActiveCategoryOfThisTypeAlreadyUsesThatName": "An active category of this type already uses that name.",
+  "onlyAccountsWithAZeroBalanceCanBeArchived": "Only accounts with a zero balance can be archived.",
+  "restoreTheAccountBeforeEditingIt": "Restore the account before editing it.",
+  "restoreTheCategoryBeforeEditingIt": "Restore the category before editing it.",
+  "restoreTheCategoryBeforeCreatingABudgetForIt": "Restore the category before creating a budget for it.",
+  "selectAnOwnedExpenseCategory": "Select an owned expense category.",
+  "useACategoryThatMatchesTheTransactionType": "Use a category that matches the transaction type.",
+  "aTransferRequiresADistinctDestinationAccount": "A transfer requires a distinct destination account.",
+  "transfersCannotHaveACategory": "Transfers cannot have a category.",
+  "theCalculatedAmountIsOutsideTheSupportedIntegerRange": "The calculated amount is outside the supported integer range.",
+  "archivedName": "{name} (Archived)",
+  "@archivedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordActions": "Actions for {name}",
+  "@recordActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetActions": "Actions for {name} budget",
+  "@budgetActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewCategoryExpenses": "View expense transactions for {name}",
+  "@viewCategoryExpenses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "monthExpenses": "{month} expenses",
+  "@monthExpenses": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "historicalExpenses": "Historical expenses · {range}",
+  "@historicalExpenses": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "percentUsed": "{value} used",
+  "@percentUsed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "amountRemaining": "{value} remaining",
+  "@amountRemaining": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseDistributionDetail": "Share of {month} expenses · {total} total",
+  "@expenseDistributionDetail": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmBudgetDelete": "This removes the spending limit for {name}. Its transactions and category will remain.",
+  "@confirmBudgetDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "currentBalance": "Current balance: {amount}",
+  "@currentBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activeAccountCount": "{count, plural, =0{0 active} one{1 active} other{{count} active}}",
+  "@activeAccountCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateUntil": "Until {date}",
+  "@dateUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateFrom": "From {date}",
+  "@dateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionCount": "Showing {shown} of {total, plural, one{1 transaction} other{{total} transactions}}",
+  "@transactionCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "signedCashFlow": "Net Cash Flow  {amount}",
+  "@signedCashFlow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "monthPickerLabel": "Reporting month ({month})",
+  "@monthPickerLabel": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "currentIcon": "Current icon ({name})",
+  "@currentIcon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customColor": "Custom ({color})",
+  "@customColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveAccountQuestion": "Archive account?",
+  "archiveCategoryQuestion": "Archive category?",
+  "archiveDetails": "“{name}” will be hidden from new selections. {explanation}",
+  "@archiveDetails": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "explanation": {
+        "type": "String"
+      }
+    }
+  }
+}

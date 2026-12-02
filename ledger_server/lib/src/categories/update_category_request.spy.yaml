@@ -1,0 +1,5 @@
+class: UpdateCategoryRequest
+fields:
+  name: String?
+  icon: String?
+  color: String?

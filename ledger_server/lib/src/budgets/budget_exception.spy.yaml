@@ -1,0 +1,5 @@
+exception: BudgetException
+fields:
+  reason: BudgetErrorReason
+  message: String
+  field: String?

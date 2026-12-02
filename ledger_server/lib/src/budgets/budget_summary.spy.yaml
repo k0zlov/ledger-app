@@ -1,0 +1,7 @@
+class: BudgetSummary
+fields:
+  budget: Budget
+  category: Category
+  spent: int
+  remaining: int
+  usagePercentage: double

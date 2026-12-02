@@ -1,0 +1,6 @@
+class: CreateCategoryRequest
+fields:
+  name: String
+  type: CategoryType
+  icon: String
+  color: String

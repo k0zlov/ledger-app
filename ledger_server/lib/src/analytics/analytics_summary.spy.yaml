@@ -1,0 +1,6 @@
+class: AnalyticsSummary
+fields:
+  period: MonthPeriod
+  financialSummary: FinancialSummary
+  cashFlowHistory: List<MonthlyCashFlow>
+  categoryBreakdown: List<CategoryBreakdown>

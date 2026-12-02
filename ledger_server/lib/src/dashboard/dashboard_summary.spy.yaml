@@ -1,0 +1,9 @@
+class: DashboardSummary
+fields:
+  period: MonthPeriod
+  totalBalance: int
+  financialSummary: FinancialSummary
+  cashFlowHistory: List<MonthlyCashFlow>
+  categoryBreakdown: List<CategoryBreakdown>
+  recentTransactions: List<TransactionDetails>
+  budgetPreviews: List<BudgetSummary>

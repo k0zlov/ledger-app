@@ -1,4 +1,4 @@
-import '../generated/protocol.dart';
+import 'package:ledger_server/src/generated/protocol.dart';
 
 const defaultCategories =
     <CategoryType, List<({String name, String icon, String color})>>{

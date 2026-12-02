@@ -1,0 +1,5 @@
+exception: AccountException
+fields:
+  reason: AccountErrorReason
+  message: String
+  field: String?

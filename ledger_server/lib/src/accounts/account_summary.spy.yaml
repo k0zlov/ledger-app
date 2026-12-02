@@ -1,0 +1,4 @@
+class: AccountSummary
+fields:
+  account: Account
+  balance: int

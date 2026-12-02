@@ -1,0 +1,4 @@
+exception: UserSettingsValidationException
+fields:
+  field: String
+  message: String

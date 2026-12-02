@@ -1,0 +1,7 @@
+class: CreateAccountRequest
+fields:
+  name: String
+  type: AccountType
+  initialBalance: int, default=0
+  icon: String
+  color: String

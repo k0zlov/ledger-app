@@ -1,0 +1,6 @@
+class: MonthlyCashFlow
+fields:
+  period: MonthPeriod
+  income: int
+  expenses: int
+  netCashFlow: int

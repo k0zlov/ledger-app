@@ -1,4 +1,14 @@
+account:
+  - getAll:
+  - get:
+  - create:
+  - update:
+  - archive:
+  - restore:
+analytics:
+  - getOverview:
 emailIdp:
+  - finishRegistration:
   - startOtpLogin:
   - verifyOtpLoginCode:
   - finishOtpLogin:
@@ -6,7 +16,6 @@ emailIdp:
   - login:
   - startRegistration:
   - verifyRegistrationCode:
-  - finishRegistration:
   - startPasswordReset:
   - verifyPasswordResetCode:
   - finishPasswordReset:
@@ -15,5 +24,32 @@ jwtRefresh:
   - refreshAccessToken:
 userInitialization:
   - ensureInitialized:
+userProfile:
+  - setFullName:
+budget:
+  - getOverview:
+  - getAll:
+  - get:
+  - create:
+  - update:
+  - delete:
+category:
+  - getAll:
+  - get:
+  - create:
+  - update:
+  - archive:
+  - restore:
+dashboard:
+  - getOverview:
 greeting:
   - hello:
+userSettings:
+  - get:
+  - update:
+transaction:
+  - getAll:
+  - get:
+  - create:
+  - update:
+  - delete:

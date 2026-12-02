@@ -1,0 +1,10 @@
+class: BudgetOverview
+fields:
+  period: MonthPeriod
+  budgets: List<BudgetSummary>
+  totalBudget: int
+  totalSpent: int
+  remaining: int
+  usagePercentage: double
+  totalExpenses: int
+  categoryBreakdown: List<CategoryBreakdown>

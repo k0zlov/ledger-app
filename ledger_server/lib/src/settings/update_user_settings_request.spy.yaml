@@ -1,0 +1,8 @@
+class: UpdateUserSettingsRequest
+fields:
+  currency: String?
+  locale: String?
+  theme: AppThemeMode?
+  dateFormat: DateFormatType?
+  budgetAlertsEnabled: bool?
+  monthlyReportsEnabled: bool?

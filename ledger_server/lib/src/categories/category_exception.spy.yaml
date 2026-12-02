@@ -1,0 +1,5 @@
+exception: CategoryException
+fields:
+  reason: CategoryErrorReason
+  message: String
+  field: String?

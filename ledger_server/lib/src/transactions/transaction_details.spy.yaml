@@ -1,0 +1,6 @@
+class: TransactionDetails
+fields:
+  transaction: LedgerTransaction
+  account: Account
+  destinationAccount: Account?
+  category: Category?

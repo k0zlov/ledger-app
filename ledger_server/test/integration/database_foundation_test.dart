@@ -52,7 +52,7 @@ void main() {
         LedgerTransaction(
           authUserId: authUserId,
           accountId: source.id!,
-          destinationAccountId: destination.id!,
+          destinationAccountId: destination.id,
           type: TransactionType.transfer,
           amount: 12550,
           date: date,
@@ -113,7 +113,7 @@ void main() {
       await Budget.db.insertRow(session, budget);
 
       await expectLater(
-        Budget.db.insertRow(session, budget.copyWith(id: null, amount: 15000)),
+        Budget.db.insertRow(session, budget.copyWith(amount: 15000)..id = null),
         throwsA(
           isA<DatabaseUniqueViolationException>().having(
             (error) => error.constraintName,
@@ -129,7 +129,7 @@ void main() {
       await UserSettings.db.insertRow(session, settings);
 
       await expectLater(
-        UserSettings.db.insertRow(session, settings.copyWith(id: null)),
+        UserSettings.db.insertRow(session, settings.copyWith()..id = null),
         throwsA(
           isA<DatabaseUniqueViolationException>().having(
             (error) => error.constraintName,

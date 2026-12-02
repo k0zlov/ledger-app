@@ -1,0 +1,8 @@
+enum: AccountErrorReason
+serialized: byName
+values:
+  - invalidInput
+  - notFound
+  - archived
+  - nonZeroBalance
+  - balanceOutOfRange

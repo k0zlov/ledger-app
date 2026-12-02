@@ -1,34 +1,54 @@
-# This file configures the static analysis results for your project (errors,
-# warnings, and lints).
-#
-# This enables the 'recommended' set of lints from `package:lints`.
-# This set helps identify many issues that may lead to problems when running
-# or consuming Dart code, and enforces writing Dart using a single, idiomatic
-# style and format.
-#
-# If you want a smaller set of lints you can change this to specify
-# 'package:lints/core.yaml'. These are just the most critical lints
-# (the recommended set includes the core lints).
-# The core lints are also what is used by pub.dev for scoring packages.
-
-include: package:lints/recommended.yaml
-
-# Uncomment the following section to specify additional rules.
-
-linter:
-  rules:
-    unawaited_futures: true
-    avoid_print: true
+include: package:very_good_analysis/analysis_options.yaml
 
 analyzer:
   exclude:
-    - lib/src/generated/**
-    - test/integration/test_tools/serverpod_test_tools.dart
-# For more information about the core and recommended set of lints, see
-# https://dart.dev/go/core-lints
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/generated/*"
+    - "lib/src/generated/**"
+    - "test/integration/test_tools/serverpod_test_tools.dart"
+  errors:
+    experimental_member_use: ignore
+    invalid_annotation_target: ignore
 
-# For additional information about configuring this file, see
-# https://dart.dev/guides/language/analysis-options
+linter:
+  rules:
+    one_member_abstracts: false
 
-formatter:
-  trailing_commas: preserve
+    document_ignores: false
+
+    unnecessary_ignore: false
+
+    avoid_positional_boolean_parameters: false
+
+    public_member_api_docs: false
+
+    require_trailing_commas: false
+
+    sort_pub_dependencies: false
+
+    lines_longer_than_80_chars: false
+
+    omit_local_variable_types: false
+
+    use_key_in_widget_constructors: true
+
+    always_use_package_imports: true
+
+    prefer_const_constructors: true
+
+    prefer_const_declarations: true
+
+    prefer_single_quotes: true
+
+    avoid_init_to_null: true
+
+    sort_constructors_first: true
+
+    sort_child_properties_last: true
+
+    flutter_style_todos: true
+
+    directives_ordering: true
+
+    avoid_catches_without_on_clauses: false

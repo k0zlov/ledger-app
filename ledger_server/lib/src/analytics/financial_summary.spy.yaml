@@ -1,0 +1,6 @@
+class: FinancialSummary
+fields:
+  income: int
+  expenses: int
+  netCashFlow: int
+  savingsRate: double

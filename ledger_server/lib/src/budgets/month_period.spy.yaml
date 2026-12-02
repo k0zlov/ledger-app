@@ -1,0 +1,4 @@
+class: MonthPeriod
+fields:
+  month: int
+  year: int

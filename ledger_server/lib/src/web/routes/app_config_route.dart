@@ -1,19 +1,19 @@
 import 'package:serverpod/serverpod.dart';
 
 class AppConfigWidget extends JsonWidget {
-  final String apiUrl;
-
   AppConfigWidget({
     required this.apiUrl,
   }) : super(object: {'apiUrl': apiUrl});
+
+  final String apiUrl;
 }
 
 class AppConfigRoute extends WidgetRoute {
-  AppConfigWidget widget;
-
   AppConfigRoute({
-    required final ServerConfig apiConfig,
+    required ServerConfig apiConfig,
   }) : widget = AppConfigWidget(apiUrl: apiConfig.apiUrl.toString());
+
+  AppConfigWidget widget;
 
   @override
   Future<WebWidget> build(Session session, Request request) async {

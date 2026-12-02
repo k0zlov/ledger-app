@@ -1,0 +1,132 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod/serverpod.dart' as _is;
+import '../accounts/account_type.dart' as _i7haxbcj;
+
+abstract class CreateAccountRequest
+    implements _is.SerializableModel, _is.ProtocolSerialization {
+  CreateAccountRequest._({
+    required this.name,
+    required this.type,
+    int? initialBalance,
+    required this.icon,
+    required this.color,
+  }) : initialBalance = initialBalance ?? 0;
+
+  factory CreateAccountRequest({
+    required String name,
+    required _i7haxbcj.AccountType type,
+    int? initialBalance,
+    required String icon,
+    required String color,
+  }) = _CreateAccountRequestImpl;
+
+  factory CreateAccountRequest.fromJson(
+    Map<String, dynamic> jsonSerialization,
+  ) {
+    return CreateAccountRequest(
+      name: jsonSerialization['name'] as String,
+      type: _i7haxbcj.AccountType.fromJson(
+        (jsonSerialization['type'] as String),
+      ),
+      initialBalance: jsonSerialization['initialBalance'] as int?,
+      icon: jsonSerialization['icon'] as String,
+      color: jsonSerialization['color'] as String,
+    );
+  }
+
+  String name;
+
+  _i7haxbcj.AccountType type;
+
+  int initialBalance;
+
+  String icon;
+
+  String color;
+
+  /// Returns a shallow copy of this [CreateAccountRequest]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  CreateAccountRequest copyWith({
+    String? name,
+    _i7haxbcj.AccountType? type,
+    int? initialBalance,
+    String? icon,
+    String? color,
+  });
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      '__className__': 'CreateAccountRequest',
+      'name': name,
+      'type': type.toJson(),
+      'initialBalance': initialBalance,
+      'icon': icon,
+      'color': color,
+    };
+  }
+
+  @override
+  Map<String, dynamic> toJsonForProtocol() {
+    return {
+      '__className__': 'CreateAccountRequest',
+      'name': name,
+      'type': type.toJson(),
+      'initialBalance': initialBalance,
+      'icon': icon,
+      'color': color,
+    };
+  }
+
+  @override
+  String toString() {
+    return _is.SerializationManager.encode(this);
+  }
+}
+
+class _CreateAccountRequestImpl extends CreateAccountRequest {
+  _CreateAccountRequestImpl({
+    required String name,
+    required _i7haxbcj.AccountType type,
+    int? initialBalance,
+    required String icon,
+    required String color,
+  }) : super._(
+         name: name,
+         type: type,
+         initialBalance: initialBalance,
+         icon: icon,
+         color: color,
+       );
+
+  /// Returns a shallow copy of this [CreateAccountRequest]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  @override
+  CreateAccountRequest copyWith({
+    String? name,
+    _i7haxbcj.AccountType? type,
+    int? initialBalance,
+    String? icon,
+    String? color,
+  }) {
+    return CreateAccountRequest(
+      name: name ?? this.name,
+      type: type ?? this.type,
+      initialBalance: initialBalance ?? this.initialBalance,
+      icon: icon ?? this.icon,
+      color: color ?? this.color,
+    );
+  }
+}

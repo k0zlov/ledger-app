@@ -1,7 +1,6 @@
+import 'package:ledger_server/src/auth/user_initialization_service.dart';
+import 'package:ledger_server/src/generated/protocol.dart';
 import 'package:serverpod/serverpod.dart';
-
-import '../generated/protocol.dart';
-import 'user_initialization_service.dart';
 
 class UserInitializationEndpoint extends Endpoint {
   @override

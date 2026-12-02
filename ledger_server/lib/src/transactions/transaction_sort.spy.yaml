@@ -1,0 +1,7 @@
+enum: TransactionSort
+serialized: byName
+values:
+  - dateDescending
+  - dateAscending
+  - amountDescending
+  - amountAscending

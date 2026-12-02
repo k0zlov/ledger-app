@@ -923,6 +923,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descriptionOptional => 'Description (optional)';
 
   @override
+  String get requiredField => 'Required field.';
+
+  @override
   String get addADescription => 'Add a description…';
 
   @override

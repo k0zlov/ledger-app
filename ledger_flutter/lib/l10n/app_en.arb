@@ -292,6 +292,7 @@
   "selectDestinationAccount": "Select destination account",
   "date": "Date",
   "descriptionOptional": "Description (optional)",
+  "requiredField": "Required field.",
   "addADescription": "Add a description…",
   "signOut": "Sign Out",
   "noExpenseCategoriesThisMonth": "No expense categories this month",

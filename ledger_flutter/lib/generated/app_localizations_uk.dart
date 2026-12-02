@@ -925,6 +925,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get descriptionOptional => 'Опис (необов’язково)';
 
   @override
+  String get requiredField => 'Обов’язкове поле.';
+
+  @override
   String get addADescription => 'Додайте опис…';
 
   @override

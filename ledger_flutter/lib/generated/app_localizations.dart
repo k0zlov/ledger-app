@@ -1850,6 +1850,12 @@ abstract class AppLocalizations {
   /// **'Description (optional)'**
   String get descriptionOptional;
 
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Required field.'**
+  String get requiredField;
+
   /// No description provided for @addADescription.
   ///
   /// In en, this message translates to:

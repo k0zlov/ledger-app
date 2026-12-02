@@ -7,6 +7,7 @@ import 'package:ledger/core/ui_kit/icons/ledger_icons.dart';
 import 'package:ledger/core/ui_kit/internal/ledger_focus_visibility.dart';
 import 'package:ledger/core/ui_kit/internal/ledger_interactive.dart';
 import 'package:ledger/core/ui_kit/overlays/ledger_menu.dart';
+import 'package:ledger/l10n/ledger_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum LedgerInputSize { small, medium, large }
@@ -442,6 +443,10 @@ class _PickerField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.ledgerTheme;
+    final instructions = errorText ?? helperText;
+    final hint = isRequired
+        ? [context.l10n.requiredField, ?instructions].join(' ')
+        : instructions;
     return _FieldCaption(
       label: label,
       isRequired: isRequired,
@@ -451,7 +456,7 @@ class _PickerField extends StatelessWidget {
       child: Semantics(
         label: semanticLabel ?? label,
         value: value ?? placeholder,
-        hint: errorText ?? helperText,
+        hint: hint,
         isRequired: isRequired ? true : null,
         expanded: open,
         validationResult: errorText == null

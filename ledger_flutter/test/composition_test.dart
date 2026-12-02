@@ -637,6 +637,13 @@ Future<void> _checkTransactionAccessibility(
           hasTapAction: true,
         ),
       );
+      expect(
+        tester
+            .getSemantics(find.bySemanticsLabel(label))
+            .getSemanticsData()
+            .hint,
+        startsWith('Required field.'),
+      );
       await _moveFocusTo(tester, select);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();

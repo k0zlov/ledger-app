@@ -292,6 +292,7 @@
   "selectDestinationAccount": "Виберіть рахунок отримувача",
   "date": "Дата",
   "descriptionOptional": "Опис (необов’язково)",
+  "requiredField": "Обов’язкове поле.",
   "addADescription": "Додайте опис…",
   "signOut": "Вийти",
   "noExpenseCategoriesThisMonth": "Цього місяця немає витрат за категоріями",
